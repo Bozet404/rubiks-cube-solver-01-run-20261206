@@ -509,7 +509,7 @@ for (let prev = -1; prev < 6; prev++) {
 // for a phase-2 finish attempt.  Sized so the whole set of ten
 // finishes well inside the 60 second wall on one CPU, with margin for
 // a slower sandbox and a harder drawn set.
-const NODE_BUDGET_PER_CUBE = 2400000;
+const NODE_BUDGET_PER_CUBE = 2000000;
 const LEAF_CAP = 6000;
 
 interface SearchBudget {
