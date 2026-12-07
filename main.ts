@@ -1102,10 +1102,10 @@ function solveCube(text: string, state: CubeState): number[] {
 
 // --------------------------------------------------------------------- main
 function main(): void {
-  // The sandbox mounts the set at /input and /output; explicit paths
-  // are accepted only so the kit's local process driver can run it.
-  const inputDir = process.argv[2] || "/input";
-  const outputDir = process.argv[3] || "/output";
+  // The sandbox mounts the set at /input and /output; the kit's local
+  // process driver instead names the directories in the environment.
+  const inputDir = process.env.INPUT_DIR || process.argv[2] || "/input";
+  const outputDir = process.env.OUTPUT_DIR || process.argv[3] || "/output";
   buildMoveTables();
   buildPruningTables();
   const ids = readdirSync(inputDir).sort();
